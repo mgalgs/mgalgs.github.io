@@ -96,6 +96,14 @@ sitemap: false
             need to make a Tailscale account. The invite below is your login.</p>
         </div>
 
+        <div class="card" style="margin-top:14px">
+          <p style="margin:0"><strong>Already use Tailscale?</strong> This
+            won't disturb it. The command below makes a <em>separate</em>
+            profile and leaves your existing one alone — run
+            <code>tailscale switch</code> to hop back to it, and
+            <code>tailscale switch --list</code> to see both.</p>
+        </div>
+
         <h2>Step 2 — use your invite</h2>
         <div class="card">
           <div class="step">
@@ -147,11 +155,24 @@ sitemap: false
       const CONTROL = "https://headscale.mgalgs.io:8443";
       const VILLAGE = "http://village.elsie.home.lan";
 
-      // --accept-dns is not decoration: the village's hostname is answered
-      // by a DNS server inside the tunnel, so a client that refuses the
-      // tailnet's DNS connects fine and then cannot find anything.
+      // `login`, NOT `up`, and the difference matters to anybody who
+      // already uses Tailscale.
+      //
+      // `tailscale up` applies settings to the CURRENT profile: it
+      // refuses to run unless you restate every non-default flag you
+      // already had, and the fix it suggests (--reset, or copying its
+      // suggested line) either wipes your existing configuration or
+      // silently carries flags like --accept-routes across. Either way
+      // somebody's real tailnet gets disturbed by a kid's game invite.
+      //
+      // `tailscale login` makes a SEPARATE profile and switches to it.
+      // The old one is untouched and `tailscale switch` goes back.
+      //
+      // --accept-dns is not decoration: the village's hostname is
+      // answered by a DNS server inside the tunnel, so a client that
+      // refuses the tailnet's DNS connects fine and then finds nothing.
       const cmdFor = (k) =>
-        `tailscale up --login-server ${CONTROL} --authkey ${k} --accept-dns=true`;
+        `tailscale login --login-server ${CONTROL} --auth-key ${k} --accept-dns=true`;
 
       const $ = (id) => document.getElementById(id);
 
