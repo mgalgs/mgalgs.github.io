@@ -220,8 +220,20 @@ sitemap: false
         $("enter").classList.toggle("ready", state === "on");
       }
 
+      // Only the first 24 characters get hashed, because that is all the
+      // far side can ever see: headscale's API masks a pre-auth key to
+      // its leading 24 characters plus "***", so a hash of the whole key
+      // could never match anything and the dot would stay red for ever.
+      // (It did, once, from a hotspot, while the village was working.)
+      //
+      // The security property is unchanged: the secret two-thirds of the
+      // key never leaves this page, so what crosses the internet still
+      // cannot be redeemed. The 24 is headscale's number and the server
+      // warns in its log if a future version changes it.
+      const KEY_PREFIX_LEN = 24;
+
       async function check() {
-        const hash = await sha256Hex(KEY);
+        const hash = await sha256Hex(KEY.slice(0, KEY_PREFIX_LEN));
         const res = await fetch(`${CONTROL}/invite-status?k=${hash}`, { cache: "no-store" });
         if (!res.ok) throw new Error(res.status);
         return res.json();
