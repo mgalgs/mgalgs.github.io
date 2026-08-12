@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /sv/
+sitemap: false
+---
+{%- comment -%}
+  The SHORT way in, and the one the village now puts on new invites.
+
+  A join link is pasted into a family group chat, where it arrives as a
+  wall of characters ending in a random key and reads like something you
+  should not click. /sv/ is what can be trimmed without touching the key,
+  which is headscale's and not ours to shorten.
+
+  A SECOND PERMALINK rather than a redirect, and that is the whole point
+  of the include. The key rides in the URL fragment, and jekyll-redirect-
+  from navigates with an absolute location -- so a redirect would drop
+  the #k= on the way and strand every invite already sitting in somebody's
+  chat. Two pages, one body, no hop, nothing to lose.
+{%- endcomment -%}
+{% include seaside-village.html %}

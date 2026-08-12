@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Seaside Village — Port of Entry</title>
+    <!--
+      Deliberately NOT the site's default layout. Everything else here is
+      a professional blog with a resumé in the sidebar; this page is read
+      by a nine-year-old's friend who has been sent a link, and every
+      pixel of that furniture is in the way. Self-contained for the same
+      reason — one file, no stylesheet to load, nothing to go wrong
+      between the tap and the instructions.
+
+      It lives in _includes/ so that TWO permalinks can serve it — /sv/
+      for new invites and /seaside-village/ for every link already sent.
+      Jekyll inlines this at build time, so each of them is still one
+      self-contained file by the time anybody loads it.
+    -->
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 28px 20px 60px;
+        background: #0a1f2e;
+        background-image:
+          radial-gradient(900px 420px at 50% -12%, #17415c 0%, transparent 70%);
+        color: #eaf4fb;
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 620px; margin: 0 auto; }
+      h1 { font-size: 30px; margin: 0 0 6px; color: #ffcf6b; letter-spacing: -.01em; }
+      .sub { color: #8fb6ce; margin: 0 0 30px; }
+      h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em;
+           color: #8fb6ce; margin: 32px 0 10px; font-weight: 700; }
+      a { color: #7fd7ff; }
+      .card { background: #0e2a3d; border-radius: 14px; padding: 18px 20px;
+              border: 1px solid #1d4763; }
+      .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+      .num { flex: none; width: 26px; height: 26px; border-radius: 50%;
+             background: #ffcf6b; color: #402c00; font-weight: 800;
+             display: grid; place-items: center; font-size: 14px; margin-top: 1px; }
+      code, .cmd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      /* Wraps rather than scrolls. A command that runs off the edge of a
+         phone looks truncated, and a kid who retypes what they can see
+         gets a broken command; the copy button is what guarantees an
+         exact paste, so the text's only job is to look complete. */
+      .cmd { display: block; background: #061622; border: 1px solid #1d4763;
+             border-radius: 10px; padding: 13px 15px; font-size: 13px;
+             color: #b9e7ff; white-space: pre-wrap; word-break: break-all;
+             margin: 10px 0 8px; }
+      button { font: inherit; font-weight: 700; border: 0; border-radius: 10px;
+               padding: 10px 16px; cursor: pointer; }
+      .copy { background: #2b5b78; color: #eaf4fb; font-size: 14px; }
+      .copy.done { background: #4ef0a0; color: #06301c; }
+      .status { display: flex; align-items: center; gap: 12px; margin: 26px 0 14px;
+                background: #0e2a3d; border: 1px solid #1d4763;
+                border-radius: 14px; padding: 15px 18px; }
+      .dot { width: 15px; height: 15px; border-radius: 50%; flex: none;
+             background: #e2564d; transition: background .3s, box-shadow .3s; }
+      .dot.on { background: #4ef0a0; box-shadow: 0 0 14px #4ef0a0; }
+      .dot.unknown { background: #5d7f93; }
+      #statusText { font-weight: 600; }
+      #statusHint { color: #8fb6ce; font-size: 14px; display: block; font-weight: 400; }
+      #enter { display: block; width: 100%; text-align: center; padding: 17px;
+               font-size: 18px; background: #2a4b60; color: #7d99ab;
+               text-decoration: none; border-radius: 14px; pointer-events: none; }
+      #enter.ready { background: #ffcf6b; color: #402c00; pointer-events: auto; }
+      .muted { color: #8fb6ce; font-size: 14px; }
+      .warn { background: #3d2415; border: 1px solid #7a4a22; border-radius: 12px;
+              padding: 15px 18px; margin-bottom: 22px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>⛵ Seaside Village</h1>
+      <p class="sub">Port of Entry — you've been invited to play.</p>
+
+      <div id="noKey" class="warn" hidden>
+        <strong>You need an invite link.</strong>
+        <div class="muted">Ask your friend to make you one from inside the
+          village — they'll get a link ending in <code>#k=…</code> to send you.
+          This page needs that whole link to work.</div>
+      </div>
+
+      <div id="steps">
+        <h2>Step 1 — get Tailscale</h2>
+        <div class="card">
+          <p style="margin-top:0">Seaside Village lives on a home network.
+            Tailscale is a free app that makes a private tunnel to it, so you
+            can play from your own house.
+            <a href="https://tailscale.com/download" target="_blank" rel="noopener">Download
+            Tailscale</a> and install it.</p>
+          <p class="muted" style="margin-bottom:0">You do <strong>not</strong>
+            need to make a Tailscale account. The invite below is your login.</p>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <p style="margin:0"><strong>Already use Tailscale?</strong> This
+            won't disturb it. The command below makes a <em>separate</em>
+            profile and leaves your existing one alone — run
+            <code>tailscale switch</code> to hop back to it, and
+            <code>tailscale switch --list</code> to see both.</p>
+        </div>
+
+        <h2>Step 2 — use your invite</h2>
+        <div class="card">
+          <div class="step">
+            <span class="num">1</span>
+            <div>Open a terminal (on Windows, use PowerShell).</div>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <div style="min-width:0;flex:1">
+              Paste this in and press Enter:
+              <code class="cmd" id="cmd">loading…</code>
+              <button class="copy" id="copyBtn">copy the command</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="dot unknown" id="dot"></span>
+        <span>
+          <span id="statusText">Checking…</span>
+          <small id="statusHint">This turns green once you're connected.</small>
+        </span>
+      </div>
+
+      <a id="enter" href="http://village.elsie.home.lan">Enter Seaside Village</a>
+
+      <p class="muted" style="margin-top:26px">
+        Stuck? Your invite might have run out — they don't last forever.
+        Ask your friend for a fresh one.
+      </p>
+    </main>
+
+    <script>
+      // The invite key rides in the URL FRAGMENT, which browsers never
+      // send to a server. It reaches exactly two places: the command on
+      // this page, and the tailscale client the visitor pastes it into.
+      //
+      // The status check below sends only sha256(key). That is enough to
+      // recognise which invite is being asked about and useless to
+      // redeem, so the poll cannot leak a working credential -- not to
+      // the network, not into a proxy log, not into this page's own
+      // browser history.
+      const KEY = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+      // Port 8443, not 443: the house does not answer on the port every
+      // mass scanner tries first, and the router translates it down to
+      // 443 on the way in. The port has to be written out here because
+      // it is part of the control URL a client is told to use.
+      const CONTROL = "https://headscale.mgalgs.io:8443";
+      const VILLAGE = "http://village.elsie.home.lan";
+
+      // `login`, NOT `up`, and the difference matters to anybody who
+      // already uses Tailscale.
+      //
+      // `tailscale up` applies settings to the CURRENT profile: it
+      // refuses to run unless you restate every non-default flag you
+      // already had, and the fix it suggests (--reset, or copying its
+      // suggested line) either wipes your existing configuration or
+      // silently carries flags like --accept-routes across. Either way
+      // somebody's real tailnet gets disturbed by a kid's game invite.
+      //
+      // `tailscale login` makes a SEPARATE profile and switches to it.
+      // The old one is untouched and `tailscale switch` goes back.
+      //
+      // --accept-dns is not decoration: the village's hostname is
+      // answered by a DNS server inside the tunnel, so a client that
+      // refuses the tailnet's DNS connects fine and then finds nothing.
+      const cmdFor = (k) =>
+        `tailscale login --login-server ${CONTROL} --auth-key ${k} --accept-dns=true`;
+
+      const $ = (id) => document.getElementById(id);
+
+      if (!KEY) {
+        $("noKey").hidden = false;
+        $("steps").hidden = true;
+        $("statusText").textContent = "No invite link";
+        $("statusHint").textContent = "Ask your friend for one.";
+      } else {
+        $("cmd").textContent = cmdFor(KEY);
+        $("copyBtn").addEventListener("click", async () => {
+          const btn = $("copyBtn");
+          try {
+            await navigator.clipboard.writeText(cmdFor(KEY));
+            btn.textContent = "copied!";
+            btn.classList.add("done");
+            setTimeout(() => {
+              btn.textContent = "copy the command";
+              btn.classList.remove("done");
+            }, 1800);
+          } catch {
+            // Clipboard needs permission this page may not have. Select
+            // the command instead so Ctrl+C still works.
+            const r = document.createRange();
+            r.selectNodeContents($("cmd"));
+            const sel = getSelection();
+            sel.removeAllRanges();
+            sel.addRange(r);
+            btn.textContent = "press Ctrl+C";
+          }
+        });
+        poll();
+      }
+
+      async function sha256Hex(s) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function setDot(state, text, hint) {
+        const dot = $("dot");
+        dot.className = "dot" + (state === "on" ? " on" : state === "unknown" ? " unknown" : "");
+        $("statusText").textContent = text;
+        $("statusHint").textContent = hint;
+        $("enter").classList.toggle("ready", state === "on");
+      }
+
+      // Only the first 24 characters get hashed, because that is all the
+      // far side can ever see: headscale's API masks a pre-auth key to
+      // its leading 24 characters plus "***", so a hash of the whole key
+      // could never match anything and the dot would stay red for ever.
+      // (It did, once, from a hotspot, while the village was working.)
+      //
+      // The security property is unchanged: the secret two-thirds of the
+      // key never leaves this page, so what crosses the internet still
+      // cannot be redeemed. The 24 is headscale's number and the server
+      // warns in its log if a future version changes it.
+      const KEY_PREFIX_LEN = 24;
+
+      async function check() {
+        const hash = await sha256Hex(KEY.slice(0, KEY_PREFIX_LEN));
+        const res = await fetch(`${CONTROL}/invite-status?k=${hash}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      }
+
+      async function poll() {
+        try {
+          const s = await check();
+          if (s.online)
+            setDot("on", "Connected!", "You're in — press the button below.");
+          else if (s.registered)
+            // The invite was used, but nothing is on the tunnel right now.
+            // Almost always the Tailscale app being off rather than
+            // anything wrong with the invite.
+            setDot("off", "Not connected",
+                   "This invite has been used before. Make sure Tailscale is running.");
+          else
+            setDot("off", "Not connected yet", "Run the command above.");
+        } catch {
+          // Could not reach the check at all. Says so plainly rather than
+          // guessing -- "not connected" would be a lie if the visitor is
+          // simply offline, and they would go looking in the wrong place.
+          setDot("unknown", "Can't check right now",
+                 "No internet, or the village is asleep. Try again in a minute.");
+        }
+        setTimeout(poll, 3000);
+      }
+    </script>
+  </body>
+</html>
