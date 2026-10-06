@@ -148,11 +148,7 @@
       // the network, not into a proxy log, not into this page's own
       // browser history.
       const KEY = new URLSearchParams(location.hash.slice(1)).get("k") || "";
-      // Port 8443, not 443: the house does not answer on the port every
-      // mass scanner tries first, and the router translates it down to
-      // 443 on the way in. The port has to be written out here because
-      // it is part of the control URL a client is told to use.
-      const CONTROL = "https://headscale.mgalgs.io:8443";
+      const CONTROL = "https://headscale.mgalgs.io";
       const VILLAGE = "http://village.elsie.home.lan";
 
       // `login`, NOT `up`, and the difference matters to anybody who
