@@ -57,6 +57,10 @@ ol li, ul li { margin: 5px 0; }
 figure { margin: 12px 0; }
 figure img { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
 figcaption { color: var(--muted); font-size: .9rem; }
+.vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vids figure { margin: 0; }
+.vids video { width: 100%; height: auto; border-radius: 8px; background: #000; }
+@media (max-width: 520px) { .vids { grid-template-columns: 1fr 1fr; } }
 footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -76,7 +80,11 @@ footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
 </nav>
 
 <h2 id="videos">Videos</h2>
-<p><em>Videos coming soon.</em></p>
+<div class="vids">
+<figure><video src="files/video/lantern.mp4" poster="files/video/lantern.jpg" controls loop muted playsinline preload="none" width="720" height="1280"></video><figcaption>Lantern topper</figcaption></figure>
+<figure><video src="files/video/panther.mp4" poster="files/video/panther.jpg" controls loop muted playsinline preload="none" width="720" height="1280"></video><figcaption>Big panther</figcaption></figure>
+<figure><video src="files/video/goose.mp4" poster="files/video/goose.jpg" controls loop muted playsinline preload="none" width="720" height="1280"></video><figcaption>Goose topper, designed by a student</figcaption></figure>
+</div>
 
 <h2 id="materials">What you need</h2>
 <div class="wrap"><table>
@@ -164,6 +172,8 @@ footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
 <li><a href="files/toppers/atom.stl">Atom</a></li>
 <li><a href="files/toppers/prop_l.stl">Propeller</a></li>
 <li><a href="files/toppers/twister.stl">Twister</a> <small>snip its 4 mouse ears</small></li>
+<li><a href="files/toppers/lantern.stl">Lantern</a> <small>heavier, hangs round the battery</small></li>
+<li><a href="files/toppers/panther-big.stl">Big panther</a> <small>heavier, hangs round the battery</small></li>
 <li><a href="files/toppers/goose.stl">Goose</a> <small>kid-designed</small></li>
 <li><a href="files/toppers/goose-simple.stl">Goose, simple</a></li>
 <li><a href="files/toppers/sun.stl">Sun</a> <small>kid-designed</small></li>
