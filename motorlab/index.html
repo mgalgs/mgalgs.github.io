@@ -1,0 +1,205 @@
+---
+layout: null
+permalink: /motorlab/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor Lab: build a spinning motor</title>
+<meta name="description" content="Build a tiny electric motor from a battery, a magnet and copper wire. Materials, step-by-step instructions, safety notes and free 3D-printable parts.">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1d1d1f; --muted: #5f5f66; --line: #ddd9d0;
+  --card: #ffffff; --accent: #b4530c; --note-bg: #fff4e5; --note-fg: #6b3500;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17171a; --fg: #ececef; --muted: #a3a3ad; --line: #34343a;
+    --card: #202024; --accent: #fb923c; --note-bg: #3a2a14; --note-fg: #ffd49a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17171a; --fg: #ececef; --muted: #a3a3ad; --line: #34343a;
+  --card: #202024; --accent: #fb923c; --note-bg: #3a2a14; --note-fg: #ffd49a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 1.3rem; margin: 36px 0 10px; color: var(--accent); }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+p.lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 16px; }
+a { color: var(--accent); }
+nav.toc { background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; margin: 18px 0; }
+nav.toc a { display: inline-block; margin: 2px 12px 2px 0; }
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line);
+  vertical-align: top; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); border-top: none; }
+.note { background: var(--note-bg); color: var(--note-fg); border-radius: 10px;
+  padding: 12px 14px; margin: 14px 0; }
+ol li, ul li { margin: 5px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px; padding: 0; list-style: none; }
+.grid li { background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; margin: 0; }
+.grid small, td small { color: var(--muted); }
+.btn { display: inline-block; background: var(--accent); color: #fff;
+  padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+figure { margin: 12px 0; }
+figure img { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+figcaption { color: var(--muted); font-size: .9rem; }
+footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor Lab: build a spinning motor</h1>
+<p class="lead">A battery, a magnet and a piece of copper wire make one of the simplest electric motors there is. Kids bend the wire, balance it on the battery, and it spins. This page has everything you need to build one at home.</p>
+
+<nav class="toc">
+<a href="#videos">Videos</a>
+<a href="#materials">What you need</a>
+<a href="#safety">Safety</a>
+<a href="#build">Build it</a>
+<a href="#how">How it works</a>
+<a href="#print">3D-printed parts</a>
+<a href="#lesson">Lesson notes</a>
+</nav>
+
+<h2 id="videos">Videos</h2>
+<p><em>Videos coming soon.</em></p>
+
+<h2 id="materials">What you need</h2>
+<div class="wrap"><table>
+<thead><tr><th>Item</th><th>Per motor</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>AA alkaline battery<br><small><a href="https://www.homedepot.com/p/ACDelco-Super-Alkaline-AA-Battery-48-Pack-AC273/206079917">Home Depot: ACDelco AA 48-pack</a></small></td><td>1</td>
+<td>Alkaline only. Rechargeable (NiMH) and lithium cells push more current and get hotter.</td></tr>
+<tr><td>Neodymium disc magnet, about 12 mm × 3 mm (½ in × ⅛ in)<br><small><a href="https://www.homedepot.com/p/Master-Magnet-0-47-in-Neodymium-Rare-Earth-Magnet-Discs-6-per-Pack-07046HD/202526367">Home Depot: Master Magnet 0.47 in. discs, 6-pack</a> (the exact ones we used)</small></td><td>1</td>
+<td>Strong "rare earth" magnet. It goes under the battery's flat (−) end.</td></tr>
+<tr><td>18 gauge (AWG) <strong>bare</strong> solid copper wire<br><small><a href="https://www.homedepot.com/p/100152481">Home Depot: OOK 18-gauge copper hobby wire, 25 ft</a></small></td><td>174 mm (about 6⅞ in)</td>
+<td>Solid, not stranded. Bare, not insulated (the electrical wire in the store is stranded or coated). 25 ft makes about 40 pieces. Cut two per kid: one to get wrong. If a motor won't run, sand the wire's tips and feet lightly: hobby wire can have a clear anti-tarnish coat.</td></tr>
+<tr><td>Wire cutters, a ruler, a fine marker</td><td></td><td>Needle-nose pliers help but aren't required.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="safety">Safety (please read)</h2>
+<div class="note">
+<ul>
+<li><strong>It gets hot.</strong> The wire is a short circuit across the battery. The wire and battery warm up within a minute. Spin in short bursts and lift the wire off between tries.</li>
+<li><strong>Magnets: never in mouths.</strong> Two swallowed magnets can pinch through the gut, which is a medical emergency. Count them out and back in with younger kids around.</li>
+<li>Keep the magnets away from phones, cards and screens, and don't let two snap together on a finger.</li>
+<li>Low voltage (1.5 V): no shock risk. Adult supervision still recommended.</li>
+</ul>
+</div>
+
+<h2 id="build">Build it</h2>
+<h3>Bend the wire</h3>
+<ol>
+<li>Cut 174 mm (6⅞ in) of wire and straighten it. Put a dot at the middle (87 mm).</li>
+<li>Bend a small <strong>V</strong> at the dot, pointing down. This is the pivot: it sits on the battery's + bump.</li>
+<li>Bend the two halves into a heart shape that hangs down on either side of the battery, with each end turned in at the bottom as a little <strong>foot</strong> that will just brush the edge of the magnet.</li>
+</ol>
+<p>No 3D printer? That's fine: bend it by hand around the battery. It takes a few tries, which is part of the fun. With a 3D printer, the bending form and spinner frame below make it much easier.</p>
+
+<h3>Make it spin</h3>
+<ol>
+<li>Put the magnet on the table and stand the battery on it, flat (−) end down.</li>
+<li>Rest the wire's V on the battery's + bump.</li>
+<li>Adjust the feet until both just touch the magnet's edge. Let go: it spins.</li>
+<li>It stops? A foot lost touch with the magnet, or the V slipped off the bump. Squeeze or spread the ends a little.</li>
+</ol>
+<p><strong>Try this:</strong> turn the magnet over. Predict first: which way will it spin now?</p>
+
+<h2 id="how">How it works</h2>
+<figure><img src="files/oersted-compass.svg" alt="A compass needle under a wire swings to point across the wire when current flows" width="560"><figcaption>In 1820, Hans Christian Ørsted saw a compass needle swing when current flowed through a wire above it.</figcaption></figure>
+<ul>
+<li>Current flows from the battery's + end, down the wire, into the magnet's edge, through the magnet and back into the − end.</li>
+<li>Moving electrons make magnetism (Ørsted, 1820). Near the magnet the current runs sideways through the magnet's field, so the field pushes the wire sideways. Both sides get pushed, so round it goes.</li>
+<li>If the current pushes on the magnet, the magnet pushes back on the wire. Hold the magnet still and the wire moves: that's a motor. Michael Faraday built the first one like this in 1821.</li>
+<li>It's called a <em>homopolar</em> ("one pole") motor because the current never switches direction.</li>
+</ul>
+
+<h2 id="print">3D-printed parts (optional)</h2>
+<p>If you have a 3D printer, these parts make the motor easier to build and let kids customise it. The files are STL, which every slicer opens (Bambu Studio, PrusaSlicer, Cura, OrcaSlicer). They are sized for 18 AWG wire, a 12 × 3 mm magnet and an AA battery.</p>
+<p><a class="btn" href="files/motorlab-parts.zip">Download everything (zip)</a></p>
+
+<h3>The parts</h3>
+<div class="wrap"><table>
+<thead><tr><th>Part</th><th>What it does</th><th>How many</th></tr></thead>
+<tbody>
+<tr><td><a href="files/spinner_frame.stl">Spinner frame</a></td><td>Snaps onto the wire and holds its shape. Kids squeeze or spread its free arms to fit the feet to the magnet. A topper plugs into its top.</td><td>1 per kid</td></tr>
+<tr><td><a href="files/bending_form.stl">Bending form</a></td><td>Bends the wire to the right shape every time.</td><td>1 per 2–3 kids</td></tr>
+<tr><td><a href="files/bending_cap.stl">Push-down cap</a></td><td>Slides down over the form to fold the shoulders. The arrow shows which way round.</td><td>1 per form (or share)</td></tr>
+<tr><td><a href="files/bending_lever.stl">Swing lever</a></td><td>Bends the feet: drop it on the peg at a bottom corner and swing it to the centre post.</td><td>1–2 per form</td></tr>
+</tbody>
+</table></div>
+
+<h3>Using the bending form</h3>
+<ol>
+<li>Lay the wire across the form under the wedge's tip, the middle dot in the notch on the top edge.</li>
+<li>Bend the V: thumb on the middle, swing each end up round the wedge, lifting it about 1 cm over its post as it swings, then press the leg down between wedge and post.</li>
+<li>Push the cap down its rails from the wedge end to its stop. It folds both arms down over the shoulders.</li>
+<li>With the cap still down, drop a lever on the peg at each bottom corner and swing it until the handle meets the centre post. That bends the feet.</li>
+<li>Take off the cap and lever, lift the wire straight up, and press it into a spinner frame.</li>
+</ol>
+
+<h3>Toppers</h3>
+<p>Toppers plug onto the spinner frame. Each one is about 1 g and balanced so the motor still spins. Kids in our class designed several of these.</p>
+<ul class="grid">
+<li><a href="files/toppers/spiral.stl">Spiral</a></li>
+<li><a href="files/toppers/panther.stl">Panther head</a></li>
+<li><a href="files/toppers/snowflake.stl">Snowflake</a></li>
+<li><a href="files/toppers/daisy.stl">Daisy</a></li>
+<li><a href="files/toppers/octopus.stl">Octopus</a></li>
+<li><a href="files/toppers/atom.stl">Atom</a></li>
+<li><a href="files/toppers/prop_l.stl">Propeller</a></li>
+<li><a href="files/toppers/twister.stl">Twister</a> <small>snip its 4 mouse ears</small></li>
+<li><a href="files/toppers/goose.stl">Goose</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/goose-simple.stl">Goose, simple</a></li>
+<li><a href="files/toppers/sun.stl">Sun</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/eye-triangle.stl">Eye in a triangle</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/cat.stl">Cat face</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/flower.stl">Five-petal flower</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/card.stl">Seven of hearts</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/elephant.stl">Elephant</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/three.stl">Number 3</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/fifty-one.stl">Number 51</a> <small>kid-designed</small></li>
+<li><a href="files/toppers/soccer.stl">Soccer ball</a> <small>kid-designed</small></li>
+</ul>
+
+<h3>Print settings</h3>
+<ul>
+<li><strong>PLA</strong>, 0.2 mm layers, no supports. Every file is already laid flat in its print position: don't rotate it.</li>
+<li>The thin parts (frames, caps) need good first-layer adhesion. In a cold room we used a glue stick on a textured plate, kept parts in the middle of the bed, and kept the room warm. The cap file has four small mouse ears under its corners: snip them off after printing. Adding a brim in your slicer works too.</li>
+<li>Toppers print upside down, flat side on the bed.</li>
+<li><strong>Fit tests first.</strong> Printers vary. Print <a href="files/test-snap-fit.stl">the snap-fit test</a> (the wire should click into the 0.96 mm slot) and <a href="files/test-topper-fit.stl">the topper-fit test</a> before printing a batch. If your printer runs tight, scale the frame or toppers by 1–2% in X and Y.</li>
+</ul>
+
+<h2 id="lesson">Lesson notes</h2>
+<p>Our classroom session (3rd–5th grade, about an hour) went like this:</p>
+<ol>
+<li><strong>Rocks → minerals → atoms:</strong> zoom from rocks down to atoms, then to protons, neutrons and electrons, and the quantum particles inside them.</li>
+<li><strong>Electrons move:</strong> copper's loose outer electrons are why a wire conducts.</li>
+<li><strong>Ørsted, 1820:</strong> a battery (his was copper and zinc), a wire and a compass. The needle swings: electricity makes magnetism.</li>
+<li><strong>Flip it round:</strong> if the magnet were held still, the wire would move. That's a motor (Faraday, 1821).</li>
+<li><strong>Build:</strong> bend the wire, fit it on the battery and magnet, add a topper, spin. Then the flip-the-magnet test.</li>
+<li><strong>Design a topper:</strong> kids drew their own topper ideas (about 1 g, symmetric so it doesn't wobble) and voted on favourites.</li>
+</ol>
+<p><a href="files/facts-sheet.pdf">One-page facts sheet (PDF)</a>: quick facts for each step, answers to questions kids ask, and a timeline.</p>
+
+<footer>
+<p>Made for a classroom workshop by a parent volunteer. Share freely.</p>
+</footer>
+</main>
+</body>
+</html>
