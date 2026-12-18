@@ -92,7 +92,7 @@ h3 { font-size: 1.2rem; margin: 26px 0 10px; font-weight: 600; }
 .alt h3 { margin: 12px 4px 16px; }
 .alt .num { background: var(--teal); }
 .tip { background: var(--mint); border-radius: 18px; padding: 12px 16px; margin: 14px 0 0; }
-.steps.story { grid-template-columns: 1fr 1fr; }
+.steps.story { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 680px) { .steps.story { grid-template-columns: 1fr; } }
 .steps.story p { font-weight: 400; }
 .parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -357,27 +357,6 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
 <h2 id="why"><span class="em">💡</span>How it works</h2>
 <ol class="steps story">
   <li><span class="num">1</span>
-    <svg viewBox="0 0 240 150" role="img" aria-label="Zooming in: a rock, a mineral crystal, an atom, an electron">
-      <rect width="240" height="150" fill="#fffaf0"/>
-      <g class="ol" stroke-width="2.5">
-        <path d="M10,78 L20,52 L40,44 L54,58 L50,84 L28,92 Z" fill="#a8a29a"/>
-        <path d="M80,50 L92,42 L104,50 L104,80 L92,88 L80,80 Z" fill="#c9a3e6"/>
-        <path d="M80,50 L92,58 L104,50 M92,58 V88" fill="none"/>
-        <ellipse cx="160" cy="66" rx="24" ry="9" fill="none"/>
-        <ellipse cx="160" cy="66" rx="24" ry="9" fill="none" transform="rotate(60 160 66)"/>
-        <ellipse cx="160" cy="66" rx="24" ry="9" fill="none" transform="rotate(-60 160 66)"/>
-        <circle cx="160" cy="66" r="6" fill="#e8553d"/>
-        <circle cx="184" cy="66" r="3.5" fill="#7cc4f2"/>
-        <circle cx="212" cy="66" r="8" fill="#7cc4f2"/>
-      </g>
-      <g class="ol" stroke-width="2" fill="none">
-        <path d="M58,66 H72" marker-end="url(#ah)"/><path d="M112,66 H128" marker-end="url(#ah)"/><path d="M190,66 H199" marker-end="url(#ah)"/></g>
-      <text x="212" y="70" text-anchor="middle" class="lbl" font-size="10">e⁻</text>
-      <g class="lbl" font-size="13" text-anchor="middle">
-        <text x="32" y="120">rock</text><text x="92" y="120">mineral</text><text x="160" y="120">atom</text><text x="210" y="120">electron</text></g>
-    </svg>
-    <p>Zoom into a rock: minerals, then atoms, then protons, neutrons and electrons (and even tinier quantum particles). In copper, the outer electrons are loose. They hop from atom to atom. A flow of electrons is <b>electric current</b>.</p></li>
-  <li><span class="num">2</span>
     <svg viewBox="0 0 240 150" role="img" aria-label="Ørsted's experiment: current in a wire over a compass makes the needle swing across the wire">
       <rect width="240" height="150" fill="#fffaf0"/>
       <path d="M50,40 H200 V110 H50" fill="none" class="ol" stroke-width="7"/>
@@ -397,7 +376,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
       <text x="150" y="138" text-anchor="middle" class="lbl" font-size="12">compass</text>
     </svg>
     <p><b>1820:</b> Hans Christian Ørsted ran current from a copper-and-zinc battery through a wire over a compass. The needle swung! <b>Electric current makes magnetism.</b></p></li>
-  <li><span class="num">3</span>
+  <li><span class="num">2</span>
     <svg viewBox="0 0 240 150" role="img" aria-label="Left: the wire pushes a free magnet. Right: a magnet held still pushes the wire, so the wire moves">
       <rect width="240" height="150" fill="#fffaf0"/>
       <line x1="120" y1="10" x2="120" y2="140" stroke="#e6dccb" stroke-width="2"/>
@@ -416,7 +395,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
         <text x="60" y="128">magnet moves</text><text x="180" y="116">held still…</text><text x="180" y="134">wire moves!</text></g>
     </svg>
     <p>A push always pushes back. If the wire pushes a magnet, the magnet pushes the wire. <b>Hold the magnet still and the wire moves.</b> That's a motor!</p></li>
-  <li><span class="num">4</span>
+  <li><span class="num">3</span>
     <svg viewBox="-46 -15 92 82" role="img" aria-label="Current flows from the plus bump down both sides of the wire, through the magnet and back into the battery; near the magnet it is pushed round">
       <rect x="-46" y="-15" width="92" height="82" fill="#fff1b8"/>
       <g fill="none" stroke="#8a8170" stroke-width="0.6" stroke-dasharray="1.5 1.5">
