@@ -82,10 +82,15 @@ h3 { font-size: 1.2rem; margin: 26px 0 10px; font-weight: 600; }
   border-radius: 18px; padding: 8px 8px 10px; }
 .steps svg { display: block; width: 100%; height: auto; border-radius: 12px; }
 .steps p { margin: 6px 4px 0; font-weight: 700; line-height: 1.3; font-size: .98rem; }
-.num { position: absolute; top: -10px; left: -6px; width: 36px; height: 36px;
-  border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700;
+.num { position: absolute; top: -10px; left: -6px; min-width: 36px; height: 36px; padding: 0 6px;
+  border-radius: 999px; background: var(--coral); color: #fff; font-weight: 700;
   font-size: 1.25rem; display: grid; place-items: center;
   border: 3px solid var(--bg); }
+.steps.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 680px) { .steps.four { grid-template-columns: 1fr 1fr; } }
+.alt { background: var(--sky); border-radius: 22px; padding: 4px 12px 14px; margin: 18px 0; }
+.alt h3 { margin: 12px 4px 16px; }
+.alt .num { background: var(--teal); }
 .tip { background: var(--mint); border-radius: 18px; padding: 12px 16px; margin: 14px 0 0; }
 .why { background: var(--sky); border-radius: 18px; padding: 14px 16px; }
 .why p { margin: 0 0 6px; } .why p:last-child { margin: 0; }
@@ -94,9 +99,11 @@ h3 { font-size: 1.2rem; margin: 26px 0 10px; font-weight: 600; }
 .big { display: inline-block; background: var(--teal); color: #fff; padding: 10px 20px;
   border-radius: 999px; text-decoration: none; font-family: Fredoka, sans-serif;
   font-weight: 600; font-size: 1.1rem; margin: 6px 0 4px; }
-.toppers { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
-.toppers a { display: inline-block; background: var(--card); border: 2px solid var(--line);
-  border-radius: 999px; padding: 3px 12px; text-decoration: none; color: var(--fg);
+.toppers { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.toppers img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 4px; }
+.part img { display: block; width: 100%; height: 110px; object-fit: contain; margin-bottom: 6px; }
+.toppers a { display: block; text-align: center; height: 100%; background: var(--card); border: 2px solid var(--line);
+  border-radius: 16px; padding: 8px 6px; text-decoration: none; color: var(--fg); line-height: 1.2;
   font-weight: 700; font-size: .95rem; }
 ul.short { padding-left: 20px; } ul.short li { margin: 4px 0; }
 footer { margin-top: 44px; color: var(--muted); text-align: center; }
@@ -192,7 +199,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
     <svg viewBox="0 0 120 80" aria-hidden="true"><g class="ol" stroke-width="3">
       <path d="M26,34 V46 A34,11 0 0 0 94,46 V34" fill="#9aa3ae"/>
       <ellipse cx="60" cy="34" rx="34" ry="11" fill="#d4dae2"/></g></svg>
-    <b>Disc magnet</b><small>12 × 3 mm · 1 each</small>
+    <b>Rare earth disc magnet</b><small>12 × 3 mm · 1 each</small>
     <a class="buy" href="https://www.homedepot.com/p/Master-Magnet-0-47-in-Neodymium-Rare-Earth-Magnet-Discs-6-per-Pack-07046HD/202526367" target="_blank" rel="noopener">Buy</a>
   </div>
   <div>
@@ -247,6 +254,59 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
       <text x="31" y="45" text-anchor="middle" class="lbl" font-size="8">foot</text>
     </svg>
     <p>Bend a heart. Tuck in two little feet.</p></li>
+</ol>
+<div class="alt">
+<h3>🧩 Got a bending form? Do these instead of 2 and 3</h3>
+<ol class="steps four">
+  <li><span class="num">2a</span>
+    <svg viewBox="-40 -26 80 92" role="img" aria-label="Straight wire laid across the form under the wedge's tip, dot at the notch">
+      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
+      <use href="#form"/>
+      <line x1="-60" y1="-0.3" x2="60" y2="-0.3" stroke="#2d2a26" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="-60" y1="-0.3" x2="60" y2="-0.3" stroke="#e07b2f" stroke-width="1.3"/>
+      <circle cx="0" cy="-0.3" r="1.4" fill="#2d2a26"/>
+    </svg>
+    <p>Wire under the wedge, dot on the notch.</p></li>
+  <li><span class="num">2b</span>
+    <svg viewBox="-40 -26 80 92" role="img" aria-label="Both ends of the wire swung up round the wedge, making the V">
+      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
+      <use href="#form"/>
+      <path d="M-15.3,-27 L-1.8,-1.6 Q0,1 1.8,-1.6 L15.3,-27" fill="none" stroke="#2d2a26" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-15.3,-27 L-1.8,-1.6 Q0,1 1.8,-1.6 L15.3,-27" fill="none" stroke="#e07b2f" stroke-width="1.3" stroke-linejoin="round"/>
+      <g fill="none" class="ol" stroke-width="1.2">
+        <path d="M-35.8,3.8 A36,36 0 0 1 -25.5,-25.5" marker-end="url(#ah)"/>
+        <path d="M35.8,3.8 A36,36 0 0 0 25.5,-25.5" marker-end="url(#ah)"/></g>
+    </svg>
+    <p>Swing both ends up round the wedge. Lift each end 1 cm over its post.</p></li>
+  <li><span class="num">3a</span>
+    <svg viewBox="-40 -26 80 92" role="img" aria-label="The cap pushed down over the form, folding the wire down its sides">
+      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
+      <use href="#form"/>
+      <path d="M-14,66 L-14,-6.5 A4.5,4.5 0 0 1 -5.5,-8.6 L-1.8,-1.6 Q0,1 1.8,-1.6 L5.5,-8.6 A4.5,4.5 0 0 1 14,-6.5 L14,66" fill="none" stroke="#2d2a26" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M-14,66 L-14,-6.5 A4.5,4.5 0 0 1 -5.5,-8.6 L-1.8,-1.6 Q0,1 1.8,-1.6 L5.5,-8.6 A4.5,4.5 0 0 1 14,-6.5 L14,66" fill="none" stroke="#e07b2f" stroke-width="1.3" stroke-linejoin="round"/>
+      <rect x="-24" y="-26" width="48" height="70" rx="3" fill="#4a90d9" fill-opacity="0.45" class="ol" stroke-width="0.9"/>
+      <path d="M-4,-20 H4 V6 H10 L0,18 L-10,6 H-4 Z" fill="#fff" class="ol" stroke-width="0.9"/>
+    </svg>
+    <p>Push the cap down to its stop.</p></li>
+  <li><span class="num">3b</span>
+    <svg viewBox="-40 -26 80 92" role="img" aria-label="Two levers swung from the bottom corners to the centre post, bending the feet in">
+      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
+      <use href="#form"/>
+      <use href="#wire"/>
+      <rect x="-24" y="-26" width="48" height="70" rx="3" fill="#4a90d9" fill-opacity="0.45" class="ol" stroke-width="0.9"/>
+      <g stroke-linecap="round">
+        <path d="M-11.5,49.4 L-1.9,55.5 M11.5,49.4 L1.9,55.5" stroke="#2d2a26" stroke-width="7.6"/>
+        <path d="M-11.5,49.4 L-1.9,55.5 M11.5,49.4 L1.9,55.5" stroke="#3fae5a" stroke-width="5.8"/></g>
+      <circle cx="-11.5" cy="49.4" r="4.5" fill="#3fae5a" class="ol" stroke-width="0.9"/>
+      <circle cx="11.5" cy="49.4" r="4.5" fill="#3fae5a" class="ol" stroke-width="0.9"/>
+      <g fill="none" class="ol" stroke-width="1.2">
+        <path d="M-27,54 A16,16 0 0 0 -14,65" marker-end="url(#ah)"/>
+        <path d="M27,54 A16,16 0 0 1 14,65" marker-end="url(#ah)"/></g>
+    </svg>
+    <p>Swing the levers to the middle post. Lift the wire off.</p></li>
+</ol>
+</div>
+<ol class="steps">
   <li><span class="num">4</span>
     <svg viewBox="-46 -15 92 72" role="img" aria-label="A battery standing plus end up on a magnet">
       <rect x="-46" y="-15" width="92" height="72" fill="#fffaf0"/>
@@ -273,66 +333,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
       <text x="-44" y="2" class="lbl" font-size="8" transform="rotate(-14 -44 2)">Whee!</text>
     </svg>
     <p>Let go. It spins! Flip the magnet: it spins the other way.</p></li>
-</ol>
-<div class="tip"><b>Won't spin?</b> Feet must touch the magnet. Still stuck? Sand the wire's ends (it may be coated).</div>
-
-<h2 id="why"><span class="em">💡</span>Why it spins</h2>
-<div class="why">
-  <p>Electric current makes magnetism (Ørsted, 1820).</p>
-  <p>The current crosses the magnet's field, so the wire gets pushed sideways, round and round. Michael Faraday built the first motor like this in 1821.</p>
-</div>
-
-<h2 id="print"><span class="em">🖨️</span>Got a 3D printer?</h2>
-<p>A bending form makes the wire perfect every time. A spinner frame holds it and takes a topper.</p>
-
-<ol class="steps">
-  <li><span class="num">1</span>
-    <svg viewBox="-40 -26 80 92" role="img" aria-label="Straight wire laid across the form under the wedge's tip, dot at the notch">
-      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
-      <use href="#form"/>
-      <line x1="-60" y1="-0.3" x2="60" y2="-0.3" stroke="#2d2a26" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="-60" y1="-0.3" x2="60" y2="-0.3" stroke="#e07b2f" stroke-width="1.3"/>
-      <circle cx="0" cy="-0.3" r="1.4" fill="#2d2a26"/>
-    </svg>
-    <p>Wire under the wedge, dot on the notch.</p></li>
-  <li><span class="num">2</span>
-    <svg viewBox="-40 -26 80 92" role="img" aria-label="Both ends of the wire swung up round the wedge, making the V">
-      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
-      <use href="#form"/>
-      <path d="M-15.3,-27 L-1.8,-1.6 Q0,1 1.8,-1.6 L15.3,-27" fill="none" stroke="#2d2a26" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M-15.3,-27 L-1.8,-1.6 Q0,1 1.8,-1.6 L15.3,-27" fill="none" stroke="#e07b2f" stroke-width="1.3" stroke-linejoin="round"/>
-      <g fill="none" class="ol" stroke-width="1.2">
-        <path d="M-35.8,3.8 A36,36 0 0 1 -25.5,-25.5" marker-end="url(#ah)"/>
-        <path d="M35.8,3.8 A36,36 0 0 0 25.5,-25.5" marker-end="url(#ah)"/></g>
-    </svg>
-    <p>Swing both ends up round the wedge.</p></li>
-  <li><span class="num">3</span>
-    <svg viewBox="-40 -26 80 92" role="img" aria-label="The cap pushed down over the form, folding the wire down its sides">
-      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
-      <use href="#form"/>
-      <path d="M-14,66 L-14,-6.5 A4.5,4.5 0 0 1 -5.5,-8.6 L-1.8,-1.6 Q0,1 1.8,-1.6 L5.5,-8.6 A4.5,4.5 0 0 1 14,-6.5 L14,66" fill="none" stroke="#2d2a26" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M-14,66 L-14,-6.5 A4.5,4.5 0 0 1 -5.5,-8.6 L-1.8,-1.6 Q0,1 1.8,-1.6 L5.5,-8.6 A4.5,4.5 0 0 1 14,-6.5 L14,66" fill="none" stroke="#e07b2f" stroke-width="1.3" stroke-linejoin="round"/>
-      <rect x="-24" y="-26" width="48" height="70" rx="3" fill="#4a90d9" fill-opacity="0.45" class="ol" stroke-width="0.9"/>
-      <path d="M-4,-20 H4 V6 H10 L0,18 L-10,6 H-4 Z" fill="#fff" class="ol" stroke-width="0.9"/>
-    </svg>
-    <p>Push the cap down to its stop.</p></li>
-  <li><span class="num">4</span>
-    <svg viewBox="-40 -26 80 92" role="img" aria-label="Two levers swung from the bottom corners to the centre post, bending the feet in">
-      <rect x="-40" y="-26" width="80" height="92" fill="#fffaf0"/>
-      <use href="#form"/>
-      <use href="#wire"/>
-      <rect x="-24" y="-26" width="48" height="70" rx="3" fill="#4a90d9" fill-opacity="0.45" class="ol" stroke-width="0.9"/>
-      <g stroke-linecap="round">
-        <path d="M-11.5,49.4 L-1.9,55.5 M11.5,49.4 L1.9,55.5" stroke="#2d2a26" stroke-width="7.6"/>
-        <path d="M-11.5,49.4 L-1.9,55.5 M11.5,49.4 L1.9,55.5" stroke="#3fae5a" stroke-width="5.8"/></g>
-      <circle cx="-11.5" cy="49.4" r="4.5" fill="#3fae5a" class="ol" stroke-width="0.9"/>
-      <circle cx="11.5" cy="49.4" r="4.5" fill="#3fae5a" class="ol" stroke-width="0.9"/>
-      <g fill="none" class="ol" stroke-width="1.2">
-        <path d="M-27,54 A16,16 0 0 0 -14,65" marker-end="url(#ah)"/>
-        <path d="M27,54 A16,16 0 0 1 14,65" marker-end="url(#ah)"/></g>
-    </svg>
-    <p>Swing the levers to the middle post.</p></li>
-  <li><span class="num">5</span>
+  <li><span class="num">7</span>
     <svg viewBox="-46 -40 92 100" role="img" aria-label="The bent wire pressed into the spinner frame with a star topper, spinning on the battery">
       <rect x="-46" y="-40" width="92" height="100" fill="#fff1b8"/>
       <use href="#table"/><use href="#magnet"/><use href="#cell"/>
@@ -348,42 +349,52 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
       <path d="M0,-38 L4,-29 L14,-28 L6.5,-21.5 L9,-12 L0,-17 L-9,-12 L-6.5,-21.5 L-14,-28 L-4,-29 Z" fill="#ffc83d" class="ol" stroke-width="1"/>
       <use href="#swoosh"/>
     </svg>
-    <p>Lift off. Click into the frame. Add a topper!</p></li>
+    <p>Got a spinner frame? Click the wire in. Add a topper!</p></li>
 </ol>
-<p class="tools">In step 2, lift each end about 1 cm as it swings over its post.</p>
+<div class="tip"><b>Won't spin?</b> Feet must touch the magnet. Still stuck? Sand the wire's ends (it may be coated).</div>
+
+<h2 id="why"><span class="em">💡</span>Why it spins</h2>
+<div class="why">
+  <p>Electric current makes magnetism (Ørsted, 1820).</p>
+  <p>The current crosses the magnet's field, so the wire gets pushed sideways, round and round. Michael Faraday built the first motor like this in 1821.</p>
+</div>
+
+<h2 id="print"><span class="em">🖨️</span>Got a 3D printer?</h2>
+<p>Print a <a href="#build">bending form</a> for perfect wires, spinner frames, and toppers.</p>
+
 
 <h3>The files</h3>
 <a class="big" href="files/motorlab-parts.zip">⬇ Download everything (zip)</a>
 <div class="parts" style="margin-top:10px">
-  <div class="part"><b><a href="files/spinner_frame.stl">Spinner frame</a></b><small>1 per kid</small></div>
-  <div class="part"><b><a href="files/bending_form.stl">Bending form</a></b><small>1 per 2–3 kids</small></div>
-  <div class="part"><b><a href="files/bending_cap.stl">Cap</a></b><small>1 per form</small></div>
-  <div class="part"><b><a href="files/bending_lever.stl">Lever</a></b><small>2 per form</small></div>
+  <div class="part"><a href="files/spinner_frame.stl"><img src="files/img/spinner_frame.png" alt="" loading="lazy"></a><b><a href="files/spinner_frame.stl">Spinner frame</a></b><small>1 per kid</small></div>
+  <div class="part"><a href="files/bending_form.stl"><img src="files/img/bending_form.png" alt="" loading="lazy"></a><b><a href="files/bending_form.stl">Bending form</a></b><small>1 per 2–3 kids</small></div>
+  <div class="part"><a href="files/bending_cap.stl"><img src="files/img/bending_cap.png" alt="" loading="lazy"></a><b><a href="files/bending_cap.stl">Cap</a></b><small>1 per form</small></div>
+  <div class="part"><a href="files/bending_lever.stl"><img src="files/img/bending_lever.png" alt="" loading="lazy"></a><b><a href="files/bending_lever.stl">Lever</a></b><small>2 per form</small></div>
 </div>
 
 <h3>Toppers <small style="font-weight:500;color:var(--muted)">(★ designed by a kid)</small></h3>
 <ul class="toppers">
-  <li><a href="files/toppers/spiral.stl">Spiral</a></li>
-  <li><a href="files/toppers/panther.stl">Panther</a></li>
-  <li><a href="files/toppers/snowflake.stl">Snowflake</a></li>
-  <li><a href="files/toppers/daisy.stl">Daisy</a></li>
-  <li><a href="files/toppers/octopus.stl">Octopus</a></li>
-  <li><a href="files/toppers/atom.stl">Atom</a></li>
-  <li><a href="files/toppers/prop_l.stl">Propeller</a></li>
-  <li><a href="files/toppers/twister.stl">Twister</a></li>
-  <li><a href="files/toppers/lantern.stl">Lantern</a></li>
-  <li><a href="files/toppers/panther-big.stl">Big panther</a></li>
-  <li><a href="files/toppers/goose.stl">Goose ★</a></li>
-  <li><a href="files/toppers/goose-simple.stl">Simple goose</a></li>
-  <li><a href="files/toppers/sun.stl">Sun ★</a></li>
-  <li><a href="files/toppers/eye-triangle.stl">Eye ★</a></li>
-  <li><a href="files/toppers/cat.stl">Cat ★</a></li>
-  <li><a href="files/toppers/flower.stl">Flower ★</a></li>
-  <li><a href="files/toppers/card.stl">7 of hearts ★</a></li>
-  <li><a href="files/toppers/elephant.stl">Elephant ★</a></li>
-  <li><a href="files/toppers/three.stl">3 ★</a></li>
-  <li><a href="files/toppers/fifty-one.stl">51 ★</a></li>
-  <li><a href="files/toppers/soccer.stl">Soccer ball ★</a></li>
+  <li><a href="files/toppers/spiral.stl"><img src="files/img/toppers/spiral.png" alt="" loading="lazy">Spiral</a></li>
+  <li><a href="files/toppers/panther.stl"><img src="files/img/toppers/panther.png" alt="" loading="lazy">Panther</a></li>
+  <li><a href="files/toppers/snowflake.stl"><img src="files/img/toppers/snowflake.png" alt="" loading="lazy">Snowflake</a></li>
+  <li><a href="files/toppers/daisy.stl"><img src="files/img/toppers/daisy.png" alt="" loading="lazy">Daisy</a></li>
+  <li><a href="files/toppers/octopus.stl"><img src="files/img/toppers/octopus.png" alt="" loading="lazy">Octopus</a></li>
+  <li><a href="files/toppers/atom.stl"><img src="files/img/toppers/atom.png" alt="" loading="lazy">Atom</a></li>
+  <li><a href="files/toppers/prop_l.stl"><img src="files/img/toppers/prop_l.png" alt="" loading="lazy">Propeller</a></li>
+  <li><a href="files/toppers/twister.stl"><img src="files/img/toppers/twister.png" alt="" loading="lazy">Twister</a></li>
+  <li><a href="files/toppers/lantern.stl"><img src="files/img/toppers/lantern.png" alt="" loading="lazy">Lantern</a></li>
+  <li><a href="files/toppers/panther-big.stl"><img src="files/img/toppers/panther-big.png" alt="" loading="lazy">Big panther</a></li>
+  <li><a href="files/toppers/goose.stl"><img src="files/img/toppers/goose.png" alt="" loading="lazy">Goose ★</a></li>
+  <li><a href="files/toppers/goose-simple.stl"><img src="files/img/toppers/goose-simple.png" alt="" loading="lazy">Simple goose</a></li>
+  <li><a href="files/toppers/sun.stl"><img src="files/img/toppers/sun.png" alt="" loading="lazy">Sun ★</a></li>
+  <li><a href="files/toppers/eye-triangle.stl"><img src="files/img/toppers/eye-triangle.png" alt="" loading="lazy">Eye ★</a></li>
+  <li><a href="files/toppers/cat.stl"><img src="files/img/toppers/cat.png" alt="" loading="lazy">Cat ★</a></li>
+  <li><a href="files/toppers/flower.stl"><img src="files/img/toppers/flower.png" alt="" loading="lazy">Flower ★</a></li>
+  <li><a href="files/toppers/card.stl"><img src="files/img/toppers/card.png" alt="" loading="lazy">7 of hearts ★</a></li>
+  <li><a href="files/toppers/elephant.stl"><img src="files/img/toppers/elephant.png" alt="" loading="lazy">Elephant ★</a></li>
+  <li><a href="files/toppers/three.stl"><img src="files/img/toppers/three.png" alt="" loading="lazy">3 ★</a></li>
+  <li><a href="files/toppers/fifty-one.stl"><img src="files/img/toppers/fifty-one.png" alt="" loading="lazy">51 ★</a></li>
+  <li><a href="files/toppers/soccer.stl"><img src="files/img/toppers/soccer.png" alt="" loading="lazy">Soccer ball ★</a></li>
 </ul>
 
 <h3>Print tips</h3>
@@ -396,7 +407,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
 
 <h2 id="teach"><span class="em">🍎</span>For teachers</h2>
 <p>Our one-hour class: rocks → atoms → electrons → Ørsted's compass → build → kids design toppers.
-<a href="files/facts-sheet.pdf">One-page facts sheet (PDF)</a></p>
+<a href="files/lecture-notes.pdf">My hand-drawn lecture notes (PDF)</a></p>
 
 <footer>Made with ❤️ by a parent volunteer. Share freely!</footer>
 </main>
