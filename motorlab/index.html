@@ -55,7 +55,9 @@ nav.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 h2 { font-size: 1.7rem; margin: 40px 0 12px; font-weight: 700; }
 h2 .em { display: inline-block; margin-right: 6px; }
 h3 { font-size: 1.2rem; margin: 26px 0 10px; font-weight: 600; }
-.vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 560px) { .vids { grid-template-columns: 1fr 1fr; } }
+.vids iframe { width: 100%; aspect-ratio: 9 / 16; height: auto; border: 0; border-radius: 16px; background: #000; display: block; }
 .vids video { width: 100%; height: auto; border-radius: 16px; background: #000;
   display: block; }
 .need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -184,6 +186,7 @@ footer { margin-top: 44px; color: var(--muted); text-align: center; }
   <video src="files/video/lantern.mp4" poster="files/video/lantern.jpg" controls loop muted playsinline preload="none" width="720" height="1280" aria-label="Lantern topper spinning"></video>
   <video src="files/video/panther.mp4" poster="files/video/panther.jpg" controls loop muted playsinline preload="none" width="720" height="1280" aria-label="Big panther topper spinning"></video>
   <video src="files/video/goose.mp4" poster="files/video/goose.jpg" controls loop muted playsinline preload="none" width="720" height="1280" aria-label="Goose topper spinning"></video>
+  <iframe src="https://www.youtube-nocookie.com/embed/aDYJ0-mYNgs" title="Motor spinning (YouTube)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <h2 id="need"><span class="em">🛒</span>What you need</h2>
