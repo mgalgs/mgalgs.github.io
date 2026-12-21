@@ -333,5 +333,12 @@ The twist came in round two. Instead of picking a winner, mgalgs asked for the p
 <div class="cc-user"><p>actually maybe we can prepare a blog post …</p></div>
 <div class="cc-agent">Drafted this post.</div>
 
+<div class="cc-agent">The special meter landed: fill it with clean passes, then flip over people for six seconds.</div>
+
+<div class="ww-row two">
+<figure><img src="/images/walking-win-gainer.png" alt="The walker upside down at the top of a gainer over a commuter"><figcaption>a gainer, grabbed at the top</figcaption></figure>
+<figure><img src="/images/walking-win-frontflip.png" alt="The walker mid front flip over a commuter in a suit"><figcaption>then a front flip; they take turns</figcaption></figure>
+</div>
+
 <div class="cc-note">You are here. Next up: the Walk engine goes open-world.</div>
 </div>
